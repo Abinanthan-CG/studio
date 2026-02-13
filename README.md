@@ -1,6 +1,12 @@
 # NudgeWealth 🚀
 
-NudgeWealth is an AI-powered financial empowerment platform designed to help users master their spending habits and grow wealth through intelligent micro-investments.
+**Real-Time Spending Nudges for Impulse Control & Micro-Investments**
+
+## 📝 Abstract
+
+Impulsive digital spending through food delivery, online shopping, and subscription services significantly reduces savings and exacerbates financial inequality among young adults and students in India. **NudgeWealth** is a real-time spending behavior analysis and nudge engine that monitors transaction patterns, enforces user-configurable rules (category-based limits, time-window locks for impulse control), and automatically redirects excess expenditures toward micro-investments or savings pots. 
+
+The system employs data analytics for pattern detection and overspend triggering, with soft/hard alerts and an admin dashboard providing anonymized behavior clustering and nudge effectiveness metrics. By promoting disciplined financial habits and redirecting impulsive spends to wealth-building actions, it directly contributes to **UN Sustainable Development Goals 1 (No Poverty), 8 (Decent Work and Economic Growth), and 10 (Reduced Inequalities)**, fostering long-term economic empowerment and inclusion for underserved users.
 
 ## 🌟 Key Features
 
@@ -55,4 +61,4 @@ NudgeWealth is an AI-powered financial empowerment platform designed to help use
 
 ---
 
-Built with ❤️ for financial freedom.
+Built with ❤️ for financial freedom and global economic empowerment.
