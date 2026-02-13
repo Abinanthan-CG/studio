@@ -17,11 +17,11 @@ export interface SpendingRule {
 }
 
 export const MOCK_TRANSACTIONS: Transaction[] = [
-  { id: '1', category: 'Food Delivery', amount: 450, merchant: 'Swiggy', date: new Date().toISOString(), status: 'completed' },
-  { id: '2', category: 'Shopping', amount: 2500, merchant: 'Amazon', date: new Date(Date.now() - 86400000).toISOString(), status: 'completed' },
-  { id: '3', category: 'Entertainment', amount: 999, merchant: 'Netflix', date: new Date(Date.now() - 172800000).toISOString(), status: 'completed' },
-  { id: '4', category: 'Food Delivery', amount: 120, merchant: 'Zomato', date: new Date(Date.now() - 259200000).toISOString(), status: 'completed' },
-  { id: '5', category: 'Transport', amount: 350, merchant: 'Uber', date: new Date(Date.now() - 345600000).toISOString(), status: 'completed' },
+  { id: '1', category: 'Food Delivery', amount: 450, merchant: 'Swiggy', date: '2025-02-13T10:00:00.000Z', status: 'completed' },
+  { id: '2', category: 'Shopping', amount: 2500, merchant: 'Amazon', date: '2025-02-12T15:30:00.000Z', status: 'completed' },
+  { id: '3', category: 'Entertainment', amount: 999, merchant: 'Netflix', date: '2025-02-11T20:15:00.000Z', status: 'completed' },
+  { id: '4', category: 'Food Delivery', amount: 120, merchant: 'Zomato', date: '2025-02-11T12:00:00.000Z', status: 'completed' },
+  { id: '5', category: 'Transport', amount: 350, merchant: 'Uber', date: '2025-02-10T09:45:00.000Z', status: 'completed' },
 ];
 
 export const MOCK_RULES: SpendingRule[] = [

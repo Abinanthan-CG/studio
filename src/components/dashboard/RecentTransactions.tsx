@@ -1,12 +1,40 @@
 
 "use client";
 
+import { useState, useEffect } from "react";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { MOCK_TRANSACTIONS } from "@/lib/mock-data";
 import { format } from "date-fns";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function RecentTransactions() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return (
+      <div className="space-y-8">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="flex items-center">
+            <Skeleton className="h-9 w-9 rounded-full" />
+            <div className="ml-4 space-y-2 flex-1">
+              <Skeleton className="h-4 w-1/3" />
+              <Skeleton className="h-3 w-1/2" />
+            </div>
+            <div className="ml-auto text-right space-y-1">
+              <Skeleton className="h-4 w-12" />
+              <Skeleton className="h-4 w-16" />
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-8">
       {MOCK_TRANSACTIONS.map((tx) => (
