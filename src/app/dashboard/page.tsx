@@ -1,14 +1,31 @@
 
+"use client";
+
+import { useMemo } from "react";
 import { Navigation } from "@/components/Navigation";
 import { OverviewCards } from "@/components/dashboard/OverviewCards";
 import { RecentTransactions } from "@/components/dashboard/RecentTransactions";
 import { SpendingNudgeWidget } from "@/components/dashboard/SpendingNudgeWidget";
+import { AddGoalDialog } from "@/components/dashboard/AddGoalDialog";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import { useCollection, useFirestore } from "@/firebase";
+import { collection, query, where, orderBy } from "firebase/firestore";
+import { Progress } from "@/components/ui/progress";
 
 export default function DashboardPage() {
+  const firestore = useFirestore();
+
+  const goalsQuery = useMemo(() => {
+    if (!firestore) return null;
+    return query(
+      collection(firestore, "goals"),
+      where("userId", "==", "aditya_kumar_mock"),
+      orderBy("createdAt", "desc")
+    );
+  }, [firestore]);
+
+  const { data: goals, loading: goalsLoading } = useCollection(goalsQuery);
+
   return (
     <div className="flex min-h-screen bg-background">
       <Navigation />
@@ -19,10 +36,7 @@ export default function DashboardPage() {
             <p className="text-muted-foreground">Welcome back, Aditya. Here's your financial pulse.</p>
           </div>
           <div className="flex items-center gap-4">
-            <Button className="bg-primary text-primary-foreground">
-              <Plus className="h-4 w-4 mr-2" />
-              New Goal
-            </Button>
+            <AddGoalDialog />
           </div>
         </div>
 
@@ -48,33 +62,30 @@ export default function DashboardPage() {
                 <CardDescription>How you're doing against your limits.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium">Food Delivery</span>
-                    <span>₹570 / ₹2000</span>
+                {goalsLoading ? (
+                  <div className="text-sm text-muted-foreground">Loading goals...</div>
+                ) : !goals || goals.length === 0 ? (
+                  <div className="text-sm text-muted-foreground py-4 text-center border border-dashed rounded-lg">
+                    No goals set yet. Add one to start tracking!
                   </div>
-                  <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: '28.5%' }} />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium">Shopping</span>
-                    <span>₹2500 / ₹5000</span>
-                  </div>
-                  <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-accent" style={{ width: '50%' }} />
-                  </div>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="font-medium">Entertainment</span>
-                    <span>₹999 / ₹1500</span>
-                  </div>
-                  <div className="h-2 w-full bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-destructive" style={{ width: '66.6%' }} />
-                  </div>
-                </div>
+                ) : (
+                  goals.map((goal) => {
+                    const percentage = Math.min((goal.current / goal.limit) * 100, 100);
+                    const isHigh = percentage > 80;
+                    return (
+                      <div key={goal.id} className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="font-medium">{goal.category}</span>
+                          <span>₹{goal.current} / ₹{goal.limit}</span>
+                        </div>
+                        <Progress 
+                          value={percentage} 
+                          className={`h-2 w-full ${isHigh ? 'bg-destructive/20' : ''}`}
+                        />
+                      </div>
+                    );
+                  })
+                )}
               </CardContent>
             </Card>
           </div>
