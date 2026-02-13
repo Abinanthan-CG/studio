@@ -37,7 +37,7 @@ export function RecentTransactions() {
 
   return (
     <div className="space-y-8">
-      {MOCK_TRANSACTIONS.map((tx) => (
+      {MOCK_TRANSACTIONS.slice(0, 5).map((tx) => (
         <div key={tx.id} className="flex items-center">
           <Avatar className="h-9 w-9">
             <AvatarFallback className="bg-primary/10 text-primary">
@@ -47,7 +47,7 @@ export function RecentTransactions() {
           <div className="ml-4 space-y-1">
             <p className="text-sm font-medium leading-none">{tx.merchant}</p>
             <p className="text-sm text-muted-foreground">
-              {tx.category} • {format(new Date(tx.date), "MMM d, h:mm a")}
+              {tx.category} • {isMounted ? format(new Date(tx.date), "MMM d, h:mm a") : ""}
             </p>
           </div>
           <div className="ml-auto font-medium text-right">
