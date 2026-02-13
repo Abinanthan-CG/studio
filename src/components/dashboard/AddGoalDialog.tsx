@@ -25,20 +25,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Plus, Loader2 } from "lucide-react";
+import { Plus } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
 
 const CATEGORIES = ["Food Delivery", "Shopping", "Entertainment", "Transport", "Bills", "Others"];
 
 export function AddGoalDialog() {
   const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
   const firestore = useFirestore();
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!firestore) return;
 
-    setLoading(true);
     const formData = new FormData(e.currentTarget);
     const category = formData.get("category") as string;
     const limit = parseFloat(formData.get("limit") as string);
@@ -47,26 +46,28 @@ export function AddGoalDialog() {
       category,
       limit,
       current: 0,
-      userId: "aditya_kumar_mock", // In a real app, get this from useUser()
+      userId: "aditya_kumar_mock", 
       createdAt: serverTimestamp(),
     };
 
     const goalsRef = collection(firestore, "goals");
 
-    addDoc(goalsRef, goalData)
-      .then(() => {
-        setOpen(false);
-        setLoading(false);
-      })
-      .catch(async (error) => {
-        const permissionError = new FirestorePermissionError({
-          path: goalsRef.path,
-          operation: "create",
-          requestResourceData: goalData,
-        });
-        errorEmitter.emit("permission-error", permissionError);
-        setLoading(false);
+    // Optimistically close the dialog and show success
+    setOpen(false);
+    toast({
+      title: "Goal added",
+      description: `Your ${category} goal has been created.`,
+    });
+
+    // Initiate the write without awaiting it
+    addDoc(goalsRef, goalData).catch(async (error) => {
+      const permissionError = new FirestorePermissionError({
+        path: goalsRef.path,
+        operation: "create",
+        requestResourceData: goalData,
       });
+      errorEmitter.emit("permission-error", permissionError);
+    });
   };
 
   return (
@@ -114,10 +115,7 @@ export function AddGoalDialog() {
             </div>
           </div>
           <DialogFooter>
-            <Button type="submit" disabled={loading}>
-              {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Save Goal
-            </Button>
+            <Button type="submit">Save Goal</Button>
           </DialogFooter>
         </form>
       </DialogContent>

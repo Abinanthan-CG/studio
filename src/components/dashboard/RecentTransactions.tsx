@@ -47,7 +47,7 @@ export function RecentTransactions() {
           <div className="ml-4 space-y-1">
             <p className="text-sm font-medium leading-none">{tx.merchant}</p>
             <p className="text-sm text-muted-foreground">
-              {tx.category} • {isMounted ? format(new Date(tx.date), "MMM d, h:mm a") : ""}
+              {tx.category} • {format(new Date(tx.date), "MMM d, h:mm a")}
             </p>
           </div>
           <div className="ml-auto font-medium text-right">
